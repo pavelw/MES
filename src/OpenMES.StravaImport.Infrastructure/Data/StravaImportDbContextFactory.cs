@@ -7,12 +7,13 @@ public sealed class StravaImportDbContextFactory : IDesignTimeDbContextFactory<S
 {
     public StravaImportDbContext CreateDbContext(string[] args)
     {
-        var optionsBuilder = new DbContextOptionsBuilder<StravaImportDbContext>();
+        var connectionString = Environment.GetEnvironmentVariable("STRAVA_IMPORT_DB_CONNECTION")
+            ?? throw new InvalidOperationException(
+                "Set STRAVA_IMPORT_DB_CONNECTION before running EF Core migration commands.");
 
-        // Used only by EF Core design-time commands. Runtime uses the Aspire
-        // connection string supplied by the AppHost.
+        var optionsBuilder = new DbContextOptionsBuilder<StravaImportDbContext>();
         optionsBuilder.UseSqlServer(
-            "Server=localhost,14333;Database=StravaImportDB;User Id=sa;Password=Your_local_dev_password_here;TrustServerCertificate=True;",
+            connectionString,
             sqlOptions => sqlOptions.MigrationsAssembly(typeof(StravaImportDbContext).Assembly.FullName));
 
         return new StravaImportDbContext(optionsBuilder.Options);
