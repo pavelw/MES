@@ -1,5 +1,5 @@
-using Microsoft.EntityFrameworkCore;
 using OpenMES.StravaImport.Infrastructure.Data;
+using OpenMES.StravaImport.MigrationService;
 
 var builder = Host.CreateApplicationBuilder(args);
 
