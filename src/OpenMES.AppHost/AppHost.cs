@@ -96,7 +96,18 @@ builder.AddProject<Projects.OpenMES_WebClient>("openmes-webclient")
     .PublishAsDockerFile(configure =>
     {
         configure
-            .WithDockerfile("..", "./OpenMes.WebClient/Dockerfile")
+            .WithDockerfile("..", "./OpenMES.WebClient/Dockerfile")
+            .WithImage($"{registry}/{configure.Resource.Name}");
+    });
+
+// Dedicated migration lifecycle for the independent Strava Import database.
+var stravaMigrations = builder.AddProject<Projects.OpenMES_StravaImport_MigrationService>("strava-import-migrationservice")
+    .WithReference(stravaImportDb!)
+    .WaitFor(stravaImportDb!)
+    .PublishAsDockerFile(configure =>
+    {
+        configure
+            .WithDockerfile("..", "./OpenMES.StravaImport.MigrationService/Dockerfile")
             .WithImage($"{registry}/{configure.Resource.Name}");
     });
 
@@ -104,6 +115,7 @@ builder.AddProject<Projects.OpenMES_WebClient>("openmes-webclient")
 var stravaApi = builder.AddProject<Projects.OpenMES_StravaImport_WebApi>("strava-import-api")
     .WithReference(stravaImportDb!)
     .WaitFor(stravaImportDb!)
+    .WaitForCompletion(stravaMigrations)
     .PublishAsDockerFile(configure =>
     {
         configure
