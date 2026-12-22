@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using OpenMES.StravaImport.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,4 +21,6 @@ app.MapDefaultEndpoints();
 
 app.Run();
 
-public partial class Program;
+public partial class Program
+{
+}
