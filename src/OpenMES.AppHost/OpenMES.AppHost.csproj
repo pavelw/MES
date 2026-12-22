@@ -14,6 +14,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\OpenMES.MigrationService\OpenMES.MigrationService.csproj" />
+    <ProjectReference Include="..\OpenMES.StravaImport.WebApi\OpenMES.StravaImport.WebApi.csproj" />
+    <ProjectReference Include="..\OpenMES.StravaImport.WebClient\OpenMES.StravaImport.WebClient.csproj" />
     <ProjectReference Include="..\OpenMES.WebAdmin\OpenMES.WebAdmin.csproj" />
     <ProjectReference Include="..\OpenMES.WebApi\OpenMES.WebApi.csproj" />
     <ProjectReference Include="..\OpenMES.WebClient\OpenMES.WebClient.csproj" />
